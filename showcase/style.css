@@ -32,8 +32,7 @@ button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 [hidden]{display:none!important}
 
-.brand{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--fg)}
-.brand i{color:var(--coral);font-style:normal;margin:0 6px}
+.brand{font-family:var(--mono);font-size:12px;color:var(--fg)}
 
 /* buttons */
 .btn{
