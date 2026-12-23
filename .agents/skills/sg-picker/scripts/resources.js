@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Query the 游戏资源站 resource directory (-- root: ../../../../showcase/js). */
+/* Query the sg-picker resource directory (-- root: ../../../../showcase/js). */
 'use strict';
 const fs = require('fs');
 const path = require('path');
