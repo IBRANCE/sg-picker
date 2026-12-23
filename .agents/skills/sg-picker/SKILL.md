@@ -1,5 +1,5 @@
 ---
-name: 游戏资源站
+name: sg-picker
 description: 查询「游戏资源站」项目的资源网站清单（美术设计 / 音乐 / 2D 素材 / 3D 模型 / 材质 / 字体 / 图标 UI / 工具引擎 / 市场发行 / 综合中文资源站 / Flash 游戏资料 / Steam 数据站），按关键词、分类、授权、语言筛选站点并拿到直链、用途说明和授权注意事项，再进入目标站收集具体资源。当用户要找游戏美术参考、插画或 3D 模型素材、免费音乐 / OST / 音效、字体、图标、游戏引擎、Steam 数据、Flash 资料、独立游戏或 H5 发行渠道，或问"有哪些资源网站 / 去哪里找 X 素材 / 版权怎么用"时使用。只做站点索引与跳转，不代下载、不镜像内容。
 ---
 
@@ -27,7 +27,7 @@ node scripts/resources.js --category resources --family font --sub cn --pricing 
 node scripts/resources.js --q 音效 --tag CC --json
 ```
 
-脚本路径相对本 skill 目录；在别的工作目录用 `skill://游戏资源站/scripts/resources.js` 解析，或直接 `node <skill 目录>/scripts/resources.js`。
+脚本路径相对本 skill 目录；在别的工作目录用 `skill://sg-picker/scripts/resources.js` 解析，或直接 `node <skill 目录>/scripts/resources.js`。
 
 ## 参数
 
