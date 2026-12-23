@@ -1,4 +1,4 @@
-/* SG Picker multi-page site: chrome, catalog rendering, modal, shortlist. */
+/* 游戏资源站 multi-page site: chrome, catalog rendering, modal, shortlist. */
 (function () {
   const SG = window.SG = window.SG || {};
   const $ = (s, r) => (r || document).querySelector(s);
