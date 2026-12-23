@@ -1,6 +1,6 @@
 # 成语小游戏 · 画风引擎
 
-46 种 2D 画风，画同一个「守株待兔」场景。它们已经合并进 `showcase/index.html` 的「画风」模块，作为其中一个小类「成语画风」展示，不再单独成页。
+46 种 2D 画风，画同一个「守株待兔」场景。它们已经合并进 `showcase/style.html` 的「画风」页，作为其中一个小类「成语画风」展示，不再单独成页。
 
 - 全部是 Canvas 2D 实时绘制：没有图片、没有 3D、没有外部字体。
 - 每张卡标注成本、与现有 Canvas 管线的契合度、动效友好度和风险。
@@ -30,7 +30,7 @@ packs/
 LICENSE                 MIT
 ```
 
-主选型页按「packs → gallery.js → chengyu-styles.js → app.js」的顺序加载这些脚本。
+`style.html` 按「packs → gallery.js → chengyu-styles.js → site.js」的顺序加载这些脚本。
 
 ## 加一种画风
 
