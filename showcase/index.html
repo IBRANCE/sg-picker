@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>游戏选型 · 画风 116 / 玩法 60 / 美术设计 / 音乐 / 素材站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="brand">SG <i>/</i> PICKER</span>
+      <span class="edition">2026 · 画风与玩法</span>
+    </div>
+
+    <p class="eyebrow">互动内容选型陈列窗</p>
+    <h1>先看画风，<em>再定玩法</em></h1>
+    <p class="lede">同一场景（月亮、山、树、猫）70 种画法，加上成语画风 46 种（守株待兔场景）作为画风里的一个小类，共 116 张；60 个玩法条目，8 个直接可玩。<br class="wide-only">
+      「美术设计」看作品，「音乐」找曲库与音效；素材站按游戏制作环节收成 2D / 视觉、3D / 材质、工具 / 引擎、市场 / 发行，拆不开的中文综合站放「资源站」。</p>
+
+    <div class="hero-stats">
+      <div><b>116</b><span>画风样板</span></div>
+      <div><b>9</b><span>画风小类</span></div>
+      <div><b>60</b><span>玩法条目</span></div>
+      <div><b>8</b><span>可玩样机</span></div>
+      <div><b data-design-total>—</b><span>美术站</span></div>
+      <div><b data-music-total>—</b><span>音乐站</span></div>
+      <div><b data-res-total>—</b><span>素材 / 资源</span></div>
+      <div><b>0</b><span>外部素材</span></div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn primary" id="pitch-btn" type="button">随机抽一组</button>
+      <button class="btn ghost" id="shortlist-btn" type="button">短名单 <span class="pill" id="fav-count">0</span></button>
+    </div>
+    <div class="pitch" id="pitch" hidden></div>
+  </div>
+</header>
+
+<nav class="module-nav" id="nav" aria-label="模块导航">
+  <div class="wrap">
+    <a href="#style" class="on"><i></i>画风</a>
+    <a href="#play"><i></i>玩法</a>
+    <a href="#design"><i></i>美术设计</a>
+    <a href="#music"><i></i>音乐</a>
+    <a href="#how"><i></i>怎么读</a>
+    <span class="nav-note" id="nav-note">5 组 · —</span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="module" id="style">
+    <div class="module-head">
+      <span class="index">01</span>
+      <div>
+        <h2>画风</h2>
+        <p>共 116 张：70 张主场景（月亮、山、树、猫）按媒介与工艺分 8 组；46 张成语画风（守株待兔）单列 1 个小类。每张标注参考作品、成本区间和适配玩法。</p>
+      </div>
+      <span class="count" data-count="style"></span>
+    </div>
+    <div class="toolbar">
+      <div class="filters" data-filters="style" aria-label="画风筛选"></div>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input class="search" type="search" data-search="style" placeholder="搜画风 / 标签 / 作品" aria-label="搜索画风">
+      </label>
+    </div>
+    <div class="grid" id="grid-style"></div>
+  </section>
+
+  <section class="module" id="play">
+    <div class="module-head">
+      <span class="index">02</span>
+      <div>
+        <h2>玩法</h2>
+        <p>60 个机制条目，从街机到模拟经营。带「可玩」徽章的直接在卡里操作；其余是机制拆解、参考作品与上架建议。</p>
+      </div>
+      <span class="count" data-count="play"></span>
+    </div>
+    <div class="toolbar">
+      <div class="filters" data-filters="play" aria-label="玩法筛选"></div>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input class="search" type="search" data-search="play" placeholder="搜玩法 / 标签 / 作品" aria-label="搜索玩法">
+      </label>
+    </div>
+    <div class="grid" id="grid-play"></div>
+  </section>
+
+  <section class="module" id="design">
+    <div class="module-head">
+      <span class="index">03</span>
+      <div>
+        <h2>美术设计</h2>
+        <p>把市面上好看的作品摊开：游戏美术、插画、平面 / 品牌、UI、3D / 影视、摄影色彩、中文设计、个人作品集与奖项。个人作品集覆盖极简网页、3D 互动、插画、字体与概念艺术等不同路数。</p>
+      </div>
+      <span class="count" data-count="design"></span>
+    </div>
+    <div class="res-banner">
+      <span><b>看作品</b> 先扫方向与完成度，再决定要不要深挖</span>
+      <span><b>版权</b> 作品归作者，参考不等于可直接使用</span>
+      <span><b>怎么逛</b> 先按分类扫，再点进站内热门 / 精选</span>
+      <span><b>网络</b> 海外站点可能需要合适网络；卡住先看中文设计</span>
+    </div>
+    <div class="res-starter">
+      <span class="rs-label">从这看起</span>
+      <a href="https://www.artstation.com/" target="_blank" rel="noopener noreferrer">ArtStation</a>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a>
+      <a href="https://www.itsnicethat.com/" target="_blank" rel="noopener noreferrer">It's Nice That</a>
+      <a href="https://mobbin.com/" target="_blank" rel="noopener noreferrer">Mobbin</a>
+      <a href="https://www.gameuidatabase.com/" target="_blank" rel="noopener noreferrer">Game UI Database</a>
+      <a href="https://lynnandtonic.com/" target="_blank" rel="noopener noreferrer">Lynn Fisher</a>
+      <a href="https://rauno.me/" target="_blank" rel="noopener noreferrer">Rauno</a>
+      <a href="https://bruno-simon.com/" target="_blank" rel="noopener noreferrer">Bruno Simon</a>
+      <a href="https://marianbantjes.com/" target="_blank" rel="noopener noreferrer">Marian Bantjes</a>
+      <a href="https://www.zcool.com.cn/" target="_blank" rel="noopener noreferrer">站酷</a>
+    </div>
+    <div class="toolbar">
+      <div class="filters" data-filters="design" aria-label="美术设计筛选"></div>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input class="search" type="search" data-search="design" placeholder="搜站点 / 风格 / 作品类型" aria-label="搜索美术设计">
+      </label>
+    </div>
+    <div class="grid res-grid design-grid" id="grid-design"></div>
+    <p class="res-disclaimer">以上为第三方作品展示 / 社区站点，链接会离开本页。作品版权归原作者或原团队；本站不代理、不镜像，参考与商用请取得授权。本次收录核验：2026-12-23。</p>
+  </section>
+
+  <section class="module" id="music">
+    <div class="module-head">
+      <span class="index">04</span>
+      <div>
+        <h2>音乐</h2>
+        <p>做游戏会用到声音单独摊开：完整曲库与循环 BGM、游戏配乐 / OST、短音效与片段、8-bit 芯片音乐，以及能现场生成音效和编曲的工具。按用途分组，全部外链直达。</p>
+      </div>
+      <span class="count" data-count="music"></span>
+    </div>
+    <div class="res-banner">
+      <span><b>外链直达</b> 新标签打开，保留当前选型页</span>
+      <span><b>授权自查</b> 免费 ≠ 可商用，逐条看 License 与署名要求</span>
+      <span><b>只收能用的</b> 完整曲目、配乐、片段和生成工具；纯试听平台不收</span>
+      <span><b>网络</b> 海外与日文站点可能需要合适网络</span>
+    </div>
+    <div class="res-starter">
+      <span class="rs-label">0 预算起步</span>
+      <a href="https://pixabay.com/music/" target="_blank" rel="noopener noreferrer">Pixabay Music</a>
+      <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener noreferrer">Incompetech</a>
+      <a href="https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=12" target="_blank" rel="noopener noreferrer">OpenGameArt Music</a>
+      <a href="https://itch.io/game-assets/free/tag-music" target="_blank" rel="noopener noreferrer">itch.io 音乐</a>
+      <a href="https://kenney.nl/assets/category:Audio" target="_blank" rel="noopener noreferrer">Kenney Audio</a>
+      <a href="https://freesound.org/" target="_blank" rel="noopener noreferrer">Freesound</a>
+      <a href="https://www.beepbox.co/" target="_blank" rel="noopener noreferrer">BeepBox</a>
+      <a href="https://sfxr.me/" target="_blank" rel="noopener noreferrer">SFXR</a>
+      <a href="https://opentracks.com/" target="_blank" rel="noopener noreferrer">OpenTracks</a>
+      <span class="rs-hint">够配出一局完整原型</span>
+    </div>
+    <div class="toolbar">
+      <div class="filters" data-filters="music" aria-label="音乐筛选"></div>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input class="search" type="search" data-search="music" placeholder="搜音乐站 / 用途 / 授权" aria-label="搜索音乐资源">
+      </label>
+    </div>
+    <div class="grid res-grid music-grid" id="grid-music"></div>
+    <p class="res-disclaimer">以上均为第三方站点，链接会离开本页。本站不代理、不镜像、不保证第三方内容的持续可用；免费素材也可能要求署名或限制商用，下载与商用授权以目标站点为准。本次收录核验：2026-12-23。</p>
+  </section>
+
+  <div id="resource-sections"></div>
+
+  <section class="how" id="how">
+    <div class="how-head">
+      <span class="kicker">HOW TO READ</span>
+      <h2>怎么读这份清单</h2>
+      <p>不声称穷尽艺术史，但覆盖主流游戏美术方向。真正的项目不是“选一个风格”，是选 3–4 个坐标。</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-col">
+        <h3>画风的五个坐标</h3>
+        <ul>
+          <li><b>媒介</b>：像素、手绘、矢量、3D、实拍</li>
+          <li><b>线条</b>：无描边、细线、粗描边、版画刀痕</li>
+          <li><b>色盘</b>：限定色、双色调、宝石色、低饱和</li>
+          <li><b>材质</b>：纸、布、陶、玻璃、金属、塑料</li>
+          <li><b>时代 / 地域</b>：80 年代、中世纪、敦煌、北欧</li>
+        </ul>
+        <p>例：<b>粗描边 + 限定色 + 纸纹 + 90 年代印刷</b>，就是一张独立杂志封面式的游戏。</p>
+      </div>
+      <div class="how-col">
+        <h3>玩法的四个坐标</h3>
+        <ul>
+          <li><b>核心动作</b>：点、拖、划、蓄力、放置</li>
+          <li><b>压力源</b>：时间、空间、资源、对手、信息</li>
+          <li><b>成长</b>：分数、关卡、数值、收集、故事</li>
+          <li><b>社交</b>：单人、异步、合作、对抗</li>
+        </ul>
+        <p>例：<b>单指蓄力 + 空间压力 + 关卡成长</b>，就是跳一跳；换成时间压力，就是音游。</p>
+      </div>
+      <div class="how-col">
+        <h3>选型顺序</h3>
+        <ol>
+          <li>先定约束：包体、工期、团队、单局时长</li>
+          <li>在约束内挑 2–3 个画风，做同场景对照</li>
+          <li>用画风反推玩法：哪些机制能被这套画法讲清楚</li>
+          <li>只做一个 30 秒可玩的切片，再谈扩展</li>
+        </ol>
+        <p>画风决定“第一眼”，玩法决定“第二天还来不来”。两个都要，但先做第一眼。</p>
+      </div>
+    </div>
+    <p class="how-note">说明：画风里的 70 张主卡是<b>坐标系里的样本</b>，不是艺术史全集；同一风格换色盘、换镜头、换材质就是另一款。成语画风 46 张作为其中一个小类，画的是另一个场景（守株待兔）。8 个可玩样机是竖屏 480×600 的机制原型，不是成品。美术设计、音乐与资源站都只做索引：前者看作品，音乐按用途找曲库与音效，资源站拿素材和工具；下载、授权与账号都在站外完成。</p>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <span class="brand">SG <i>/</i> PICKER</span>
+      <p>所有画面由 Canvas 现场生成，无图片、无音频、无第三方库；音乐资源仅作外链索引。</p>
+    </div>
+    <div class="foot-meta">
+      <span>Canvas 2D</span><span>116 画风</span><span>60 玩法</span><span>103 美术</span><span>52 音乐</span><span>46 素材资源</span><span>0 依赖</span>
+    </div>
+  </footer>
+</main>
+
+<dialog class="modal" id="modal" aria-label="详情">
+  <div class="modal-shell">
+    <header class="modal-head">
+      <div class="modal-title">
+        <span class="modal-kicker" id="modal-kicker"></span>
+        <h2 id="modal-name"></h2>
+      </div>
+      <div class="modal-actions">
+        <button class="btn tiny ghost" id="modal-fav" type="button">☆ 短名单</button>
+        <button class="icon" id="modal-close" type="button" aria-label="关闭">✕</button>
+      </div>
+    </header>
+    <div class="modal-body">
+      <div class="modal-stage" id="modal-stage"></div>
+      <aside class="modal-panel" id="modal-panel"></aside>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="shortlist">
+  <div class="sheet-head">
+    <div>
+      <span class="kicker">Shortlist</span>
+      <h2>短名单</h2>
+    </div>
+    <button class="icon" id="shortlist-close" type="button" aria-label="关闭">✕</button>
+  </div>
+  <div class="sheet-body" id="shortlist-body"></div>
+  <div class="sheet-foot">
+    <button class="btn primary" id="export-btn" type="button">导出清单 (.md)</button>
+    <button class="btn ghost" id="clear-btn" type="button">清空</button>
+  </div>
+</dialog>
+
+<div class="tray" id="tray" hidden>
+  <button class="tray-btn" id="tray-btn" type="button">短名单 <b id="tray-count">0</b></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/styles.js"></script>
+<script src="js/styles2.js"></script>
+<script src="js/styles3.js"></script>
+<script src="js/styles4.js"></script>
+<script src="js/games.js"></script>
+<script src="js/mechanics.js"></script>
+<script src="js/design.js"></script>
+<script src="js/resources.js"></script>
+<script src="js/music.js"></script>
+<script src="chengyu-gallery/packs/chinese-folk.js"></script>
+<script src="chengyu-gallery/packs/western-illustration.js"></script>
+<script src="chengyu-gallery/packs/comic-digital.js"></script>
+<script src="chengyu-gallery/packs/material-children.js"></script>
+<script src="chengyu-gallery/gallery.js"></script>
+<script src="js/chengyu-styles.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
