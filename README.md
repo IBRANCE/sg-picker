@@ -11,6 +11,7 @@
 - **美术设计**：游戏美术、插画、平面 / 品牌、UI、3D / 影视、摄影色彩、中文设计、个人作品集与奖项作品站。
 - **音乐**：完整曲库 / BGM、游戏配乐 / OST、音效、8-bit、日系免费配乐、制作工具、付费订阅与中文站。
 - **素材站**：拆成 2D / 视觉、3D / 材质、工具 / 引擎、市场 / 发行；拆不开的综合中文站放在「资源站」。
+- **Steam 数据站**：只做外链跳转、不做二次分析：SteamDB、SteamSpy、Steam Charts、Steam 250、Video Game Insights、Gamalytic、Games-Stats、Steam Revenue Calculator、SteamPeek、SteamGridDB，按追踪 / 在线 / 销量估算 / 榜单 / 计算器 / 相似推荐 / 封面素材细分。
 
 页面所有画面和音频都由浏览器现场生成，没有图片、音频文件或第三方前端库；外部站点只做外链索引，点击新标签打开。
 
@@ -32,7 +33,7 @@ python3 -m http.server 8791
 ├── showcase/
 │   ├── index.html
 │   ├── style.css
-│   ├── js/                       # 画风、玩法、设计、音乐、资源数据与页面逻辑
+│   ├── js/                       # 画风、玩法、设计、音乐、资源、Steam 数据站与页面逻辑
 │   └── chengyu-gallery/          # 成语画风数据包与独立画廊
 ├── LICENSE                       # MIT
 └── README.md

@@ -340,6 +340,9 @@ h1 em{font-style:normal;color:var(--coral)}
 .how-note{margin:18px 0 0;font-size:11.5px;line-height:1.8;color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
 .how-note b{color:var(--muted)}
 
+/* steam data */
+.module-nav a[href="#steamdata"].on i{background:var(--cyan)}
+
 /* footer */
 .foot{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-top:54px;padding:26px 0 40px;border-top:1px solid var(--line)}
 .foot p{margin:8px 0 0;font-size:11px;color:var(--dim);max-width:60ch;line-height:1.7}

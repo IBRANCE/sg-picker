@@ -62,6 +62,19 @@
       ]
     },
     {
+      id: 'steam', name: 'Steam 数据', accent: '#6fd3ff', note: '销量 / 在线 / 价格史 / 榜单 / 相似推荐',
+      subs: [
+        { id: 'tracker', name: '数据库 / 追踪' },
+        { id: 'live', name: '在线人数' },
+        { id: 'estimate', name: '销量 / 收入估算' },
+        { id: 'rank', name: '榜单' },
+        { id: 'market', name: '市场报告' },
+        { id: 'calc', name: '计算器' },
+        { id: 'discover', name: '相似推荐' },
+        { id: 'art', name: '封面素材' }
+      ]
+    },
+    {
       id: 'inspo', name: '独立 / 发行', accent: '#ff7a59', note: '独立游戏库、H5 发行',
       subs: [
         { id: 'indie', name: '独立游戏库' },
@@ -83,6 +96,48 @@
     ({ name, url, category, family: category, sub, blurb, pricing, lang, tags, note });
 
   SG.resources = [
+    /* ---------------- Steam analytics ---------------- */
+    R('SteamDB', 'https://steamdb.info/', 'steam', 'tracker',
+      'Steam 数据库与变动追踪：价格史、折扣、在线人数、更新记录、标签与地区价格一站查，看单品历史和监控降价首选。',
+      '免费+付费', 'EN', ['数据库', '价格史', '在线人数'],
+      '基础查询免费；部分历史图表和监控需订阅。站内有 Cloudflare 验证，海外网络更稳。'),
+    R('SteamSpy', 'https://steamspy.com/', 'steam', 'estimate',
+      '按拥有量区间估算 Steam 游戏用户规模，按标签 / 发行商 / 国家筛，适合快速判断品类盘子。',
+      '免费', 'EN', ['用户估算', '标签', '品类'],
+      '数据来自公开玩家档案抽样估算，非官方销量；页面为英文，部分页面加载较慢。'),
+    R('Steam Charts', 'https://steamcharts.com/', 'steam', 'live',
+      '追踪 Steam 同时在线人数：当前在线、24 小时 / 月峰值和历史曲线，测长线留存与热度最直观。',
+      '免费', 'EN', ['在线人数', '趋势', '留存'],
+      '只覆盖公开可见的并发玩家，免费游戏与离线玩家不体现在曲线里；数据每隔一段时间更新。'),
+    R('Steam 250', 'https://steam250.com/', 'steam', 'rank',
+      '按好评率与评价数排出的 Steam 榜单：总榜、隐藏佳作、新游、类型榜与自定义权重，适合找同类高分参考。',
+      '免费', 'EN', ['榜单', '好评率', '隐藏佳作'],
+      '非官方榜单，排名算法公开；只覆盖达到一定评价数的游戏，冷门小品可能不上榜。'),
+    R('Video Game Insights', 'https://vginsights.com/', 'steam', 'market',
+      '游戏行业数据平台：150,000+ 款游戏的销量 / 收入估算、玩家数、区域分布与市场报告，面向开发者和发行。',
+      '免费+付费', 'EN', ['销量估算', '市场报告', '玩家分布'],
+      '核心页面需 JavaScript；深度数据与导出通常要付费账号，免费层只能看概览。'),
+    R('Gamalytic', 'https://gamalytic.com/', 'steam', 'estimate',
+      '10 万+ Steam 游戏的收入、销量、玩家与标签估算库，可按类型 / 标签 / 年份筛，看品类收入盘子很快。',
+      '免费+付费', 'EN', ['收入估算', '标签', '数据库'],
+      '估算值基于评论数与价格模型，不等于官方数据；批量查询和导出需订阅。'),
+    R('Games-Stats', 'https://games-stats.com/', 'steam', 'estimate',
+      'Steam 游戏收入估算、关注数、评论与标签统计，另带发行日历与营销工具，更新频率高。',
+      '免费+付费', 'EN', ['收入估算', '日历', '标签'],
+      '部分功能需登录或 Pro；估算口径与 Gamalytic 不同，交叉看更稳。'),
+    R('Steam Revenue Calculator', 'https://steam-revenue-calculator.com/', 'steam', 'calc',
+      '基于 Boxleiter 方法（评论数 × 系数 × 价格）估算单款 Steam 游戏流水与分成，输入评论数和价格即算。',
+      '免费', 'EN', ['计算器', '流水估算', '分成'],
+      '纯估算工具，系数可调；适合快速心算盘子，不能当财务数据。'),
+    R('SteamPeek', 'https://steampeek.hu/', 'steam', 'discover',
+      '独立游戏向的相似推荐：输入一款游戏，按标签和玩家行为找同类作品，适合做竞品扫描。',
+      '免费', 'EN', ['相似推荐', '竞品', '独立游戏'],
+      '推荐结果依赖标签质量；界面为英文，数据来自 Steam 公开接口与社区标签。'),
+    R('SteamGridDB', 'https://www.steamgriddb.com/', 'steam', 'art',
+      'Steam 游戏封面、横图与图标素材库，按游戏检索社区上传的 grid / hero / logo，找视觉参考和包装图很快。',
+      '免费', 'EN', ['封面', '横图', '视觉参考'],
+      '图片由社区上传，版权归原画师 / 发行商；用于参考或替换本地库封面，商用需自行确认授权。'),
+
     /* ---------------- 2D / graphics ---------------- */
     R('OpenGameArt', 'https://opengameart.org/', '2d', 'pack',
       '老牌开源游戏素材库：2D 精灵、瓦片集、角色、UI 和音效都能按 CC0 / CC-BY / GPL 筛。',

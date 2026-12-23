@@ -34,13 +34,22 @@
     { key: 'resmarket', families: ['market', 'inspo'], label: '市场 / 发行', index: '08', desc: '综合素材市场、引擎商店、3D / Blender 市场，以及独立游戏与 H5 发行平台。' },
     { key: 'res', families: ['cn'], label: '资源站', index: '09', desc: '拆不进单一类型的综合 / 中文站：媒体、视频、约稿与综合素材。' }
   ];
+  // Steam data sites: external-link directory, rendered before the asset/resource tabs.
+  const STEAM_TABS = [
+    {
+      key: 'steamdata', families: ['steam'], label: 'Steam 数据站', index: '10',
+      desc: '不做二次分析，只做跳转：SteamDB 查价格史与在线人数、SteamSpy / Gamalytic / VGI 看销量与收入估算、Steam 250 看榜单、SteamPeek 找相似竞品、SteamGridDB 找封面视觉参考。全部外链直达，点击新标签打开。',
+      banner: '<span><b>只做跳转</b> 不做二次分析、不自建数据，外链直达原站</span><span><b>口径不同</b> 销量 / 收入均为第三方估算，非官方数据</span><span><b>收费</b> 多数站点免费查概览，深度历史与导出需订阅</span><span><b>网络</b> SteamDB 有 Cloudflare 验证，海外站点可能需要合适网络</span>',
+      note: '以上均为第三方站点，链接会离开本页。本站不代理、不镜像、不做二次分析，数据与估算归各站点所有；本次收录核验：2026-12-23。'
+    }
+  ];
 
-  function mountResourceTabs() {
-    const root = document.getElementById('resource-sections');
+  function mountResourceGroup(defs, rootId) {
+    const root = document.getElementById(rootId);
     if (!root) return;
     const navWrap = document.querySelector('.module-nav .wrap');
     const howLink = navWrap ? navWrap.querySelector('a[href="#how"]') : null;
-    RESOURCE_TABS.forEach(def => {
+    defs.forEach(def => {
       const fams = def.families.map(id => SG.resourceFamilies.find(f => f.id === id)).filter(Boolean);
       if (!fams.length) return;
       const items = SG.resources.filter(r => fams.some(f => f.id === r.family));
@@ -69,9 +78,7 @@
           <span class="count" data-count="${def.key}"></span>
         </div>
         <div class="res-banner">
-          <span><b>外链直达</b> 新标签打开，保留当前选型页</span>
-          <span><b>授权自查</b> 免费 ≠ 可商用，逐条看 License</span>
-          <span><b>只收常用</b> 死链、纯导航、无实质内容不收；需登录会标注</span>
+          ${def.banner || '<span><b>外链直达</b> 新标签打开，保留当前选型页</span><span><b>授权自查</b> 免费 ≠ 可商用，逐条看 License</span><span><b>只收常用</b> 死链、纯导航、无实质内容不收；需登录会标注</span>'}
         </div>
         <div class="toolbar">
           <div class="filters" data-filters="${def.key}" hidden></div>
@@ -82,7 +89,7 @@
         </div>
         <div class="subfilters" data-subfilters="${def.key}" aria-label="${def.label}细分"></div>
         <div class="grid res-grid" id="grid-${def.key}"></div>
-        <p class="res-disclaimer">以上均为第三方站点，链接会离开本页。本站不代理、不镜像、不保证第三方内容的持续可用；下载与商用授权以目标站点为准。本次收录核验：2026-12-23。</p>`;
+        <p class="res-disclaimer">${def.note || '以上均为第三方站点，链接会离开本页。本站不代理、不镜像、不保证第三方内容的持续可用；下载与商用授权以目标站点为准。本次收录核验：2026-12-23。'}</p>`;
       root.appendChild(section);
       if (navWrap) {
         const a = document.createElement('a');
@@ -91,6 +98,15 @@
         navWrap.insertBefore(a, howLink);
       }
     });
+  }
+
+  function mountResourceTabs() {
+    mountSteamTab();
+    mountResourceGroup(RESOURCE_TABS, 'resource-sections');
+  }
+
+  function mountSteamTab() {
+    mountResourceGroup(STEAM_TABS, 'steam-data-section');
   }
 
   mountResourceTabs();
@@ -658,16 +674,63 @@
 
   /* ---------------- nav ---------------- */
   const links = $$('.module-nav a').filter(a => (a.getAttribute('href') || '').startsWith('#'));
+  const navHead = $('.module-nav');
+  const navOffset = () => (navHead ? navHead.offsetHeight : 0) + 12;
   const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-      });
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    sections.forEach(s => io.observe(s));
+  let activeHash = '';
+
+  function setActive(hash) {
+    if (hash === activeHash) return;
+    activeHash = hash;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === hash));
   }
+
+  let lockUntil = 0;
+  function scrollToHash(hash, push) {
+    const target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (!target) return false;
+    const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset());
+    // Behavior "instant": CSS scroll-behavior:smooth would otherwise animate across ~35k px and feel stuck.
+    lockUntil = performance.now() + 600;
+    window.scrollTo({ top: y, behavior: 'instant' });
+    if (push && location.hash !== hash) history.pushState(null, '', hash);
+    setActive(hash);
+    if (history.scrollRestoration) history.scrollRestoration = 'manual';
+    return true;
+  }
+
+  links.forEach(a => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (scrollToHash(a.getAttribute('href'), true)) e.preventDefault();
+    });
+  });
+  window.addEventListener('popstate', () => scrollToHash(location.hash, false));
+  window.addEventListener('hashchange', () => scrollToHash(location.hash, false));
+  if (location.hash && document.getElementById(location.hash.slice(1))) {
+    requestAnimationFrame(() => scrollToHash(location.hash, false));
+  }
+
+  // Active nav item = last section whose top has crossed the sticky nav.
+  let navTick = 0;
+  function syncActiveFromScroll() {
+    navTick = 0;
+    if (performance.now() < lockUntil) return;
+    const line = navOffset() + 4;
+    let current = sections[0] ? '#' + sections[0].id : '';
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= line) current = '#' + sec.id;
+    }
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 2 && sections.length) {
+      current = '#' + sections[sections.length - 1].id;
+    }
+    setActive(current);
+  }
+  window.addEventListener('scroll', () => {
+    if (navTick) return;
+    navTick = requestAnimationFrame(syncActiveFromScroll);
+  }, { passive: true });
+  syncActiveFromScroll();
 
   buildCards();
 })();
